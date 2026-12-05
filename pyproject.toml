@@ -11,7 +11,7 @@ dependencies = [
     "pillow==12.3.0",     # verifies that generated figure.png files are valid PNGs
     "pydantic==2.13.5",   # the runner validates every prediction against prediction.py
     "openai==2.54.0",     # calls the OpenAI-compatible validator endpoint;
-                          #   held below 3.0 because harbor -> litellm requires it
+    #   held below 3.0 because harbor -> litellm requires it
     "harbor==0.23.0",     # packages authored tasks as evaluation environments
     "python-dotenv==1.2.3", # loads endpoint settings from .env during development
     "tqdm==4.67.3",         # displays progress while validators process runs
@@ -23,3 +23,7 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["validator", "workflow"]
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true

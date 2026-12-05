@@ -1,0 +1,594 @@
+{
+  "predictions": [
+    {
+      "run_id": "001",
+      "errors": []
+    },
+    {
+      "run_id": "004",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data differs from the request in several ways:\n1.  **Fourth Subplot X-Axis Scale:** The request specifies that both axes of the fourth subplot should be on a logarithmic scale, but the image shows a linear x-axis (ranging from 0 to 30).\n2.  **Fourth Subplot Y-Axis Lower Limit:** The request specifies a y-axis lower limit of 0.15, but the image shows the y-axis starting around $10^3$ (1000).\n3.  **Third Subplot X-Axis Base:** The request specifies a \"base 3 logarithmic scale\" for the third subplot's x-axis, but the image displays a standard base 10 logarithmic scale (ticks at $10^{-1}, 10^0, 10^1$)."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow the requested chart design in two main aspects:\n1.  **Third Subplot X-Axis Scale:** The task requires a \"base 3 logarithmic scale on the x-axis,\" but the figure displays a standard base-10 logarithmic scale (indicated by tick marks like $10^{-1}, 10^0, 10^1$).\n2.  **Fourth Subplot X-Axis Scale:** The task specifies that \"both axes of the third and fourth subplots should be on a logarithmic scale,\" yet the fourth subplot's x-axis is linear (ranging from 0 to 30 with integer steps)."
+        }
+      ]
+    },
+    {
+      "run_id": "010",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The agent exhausted its turns without producing a valid figure.png file. Throughout the trajectory, the agent repeatedly attempted to run the Python script but consistently encountered an `AttributeError: 'numpy.ndarray' object has no attribute 'plot'`. Despite multiple attempts to fix this by reinstalling matplotlib (which was already installed), the agent never successfully executed the script to generate the required output file. The task ended with a `LimitsExceeded` status, indicating the agent ran out of allowed turns before completing the task."
+        }
+      ]
+    },
+    {
+      "run_id": "013",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data differs from the request in several ways:\n\n1. **X-axis limits**: The requirement specified 0 to 20, but the plot shows -5 to 25\n2. **Colormap**: The requirement explicitly stated to use the **reversed plasma colormap**, but the plot uses a rainbow/gradient colormap (blue to red) instead of plasma_r (purple to yellow/orange)\n3. **X-axis range**: While the data generation uses 0-20, the axis display extends beyond this range\n\nThese violations of the specific requirements (especially the colormap restriction) mean the output does not match the task specifications."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow two key requirements:\n1. **Colormap**: The request specifies using a **reversed plasma** colormap, but the code used the **\"rainbow\"** colormap (visible as purple-to-red gradient in the image, whereas plasma typically ranges from dark blue to yellow).\n2. **X-axis Limits**: The request requires x-axis limits to be **0 to 20**, but the code set them to **-5 to 25** (visible on the x-axis ticks in the image)."
+        }
+      ]
+    },
+    {
+      "run_id": "016",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to meet the requirement to \"Show a legend naming the browsers.\" While the chart displays browser names on the inner ring segments and uses color coding, there is no explicit legend that maps colors to browser names. Additionally, some versions with shares below 0.5% (e.g., Chrome 68.0 at 0.2%, Chrome 65.0 at 0.25%) appear to be included in the outer ring despite the filtering requirement."
+        }
+      ]
+    },
+    {
+      "run_id": "022",
+      "errors": []
+    },
+    {
+      "run_id": "025",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data significantly differs from the request in multiple ways:\n\n1. **Chart Type**: A pie chart was created instead of a sunburst chart. Sunburst charts show hierarchical data with concentric rings, while this is a single-ring pie chart.\n\n2. **Color Coding**: The request specified region-based colors (Europe=dark green, Asia=yellow, Americas=blue, Oceania=purple, Africa=green), but the code used country-specific colors (red, orange, blue, purple, green, gray).\n\n3. **Legend Content**: The legend shows countries (China, India, United States, Australia, South Africa) instead of regions as requested.\n\n4. **Hierarchical Structure**: The request asked for a hierarchy of Major Area → Regions → Country, but the pie chart shows only countries without any hierarchical organization.\n\n5. **Subtitle Placement**: The subtitle \"Overall score 0-100, 100 = best environment\" was placed as an xlabel instead of a proper subtitle under the title.\n\n6. **Dimensions**: Used figsize=(10, 10) inches instead of explicitly setting 1000x1000 pixel dimensions."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow the requested chart design because it renders a single-ring donut chart instead of a multi-level sunburst chart reflecting the 'Major Area', 'Regions', and 'Country' hierarchy. Additionally, the chart segments are colored uniformly gray instead of using the specified color coding for regions (e.g., Europe as dark green), and the requested legend indicating these color codes is missing."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The rendered figure is difficult to read because:\n\n1. **Extreme label crowding**: All country codes are crammed around the outer edge with severe text overlap, making individual labels nearly illegible\n2. **Wrong chart type**: A simple pie chart was created instead of a sunburst chart that would show the 3-level hierarchy (Major Area → Regions → Country)\n3. **Missing color coding**: All segments are gray instead of the specified region colors (Europe=dark green, Asia=yellow, Americas=blue, Oceania=purple, Africa=green)\n4. **No hierarchical visualization**: The nested structure of the data isn't represented, which defeats the purpose of a sunburst chart\n\nThe figure fails to meet multiple key requirements from the task specification."
+        }
+      ]
+    },
+    {
+      "run_id": "031",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data and chart design match the request exactly. The topics are ordered correctly from left to right, the bars within each group follow the Agree-Neutral-Disagree sequence, values correspond to the provided percentages (e.g., Open Floor Plans Disagree is the tallest green bar at 48%), the legend entries are correct, the dashed reference line is at y=50, and the annotation correctly identifies \"Open Floor Plans (48%)\" as having the highest disagreement."
+        }
+      ]
+    },
+    {
+      "run_id": "038",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data differs from the request in several ways:\n\n1. **Split violins not implemented**: The request asked for split violins showing smokers (green) and non-smokers (grey) side-by-side for each day. The current plot only shows green violins without proper split visualization.\n\n2. **Missing grey color for non-smokers**: Only green is displayed; there's no grey section representing non-smokers as required.\n\n3. **X tick labels not rotated**: The requirement specified rotating x tick labels by 30 degrees, but they appear horizontal in the rendered image.\n\n4. **Legend mismatch**: While a legend exists, it doesn't properly represent the split violin structure that was requested."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow several parts of the requested chart design:\n\n1. **Split violins not properly showing both groups**: The request asked for split violins with green for smokers and grey for non-smokers. However, the figure only shows green sections on the left side of each violin with no visible grey sections for non-smokers on the right side.\n\n2. **X tick labels not rotated**: The requirement specified rotating x tick labels by 30 degrees, but the labels (Thur, Fri, Sat, Sun) appear horizontal in the rendered figure.\n\n3. **Legend colors mismatch**: The legend shows \"Smoker\" and \"Non-smoker\" but the visual doesn't actually display the grey color for non-smokers as required."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The rendered figure is difficult to read primarily because the non-smoker violins are colored black, which makes them nearly invisible against the dark background. This severely compromises the ability to compare smokers versus non-smokers as required. Additionally, the x-axis tick labels appear horizontal rather than rotated 30 degrees as specified. While the overall structure is correct (dark theme, split violins, quartiles shown, legend present), the poor color contrast for one of the key data groups makes interpretation challenging."
+        }
+      ]
+    },
+    {
+      "run_id": "046",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data and code differ from the request in several ways: the functions were named `side` and `corner` instead of the required `branch` and `turn`, the figure was not saved at the requested 120 dpi, and the title \"This might seem unnecessary, but it's possible!\" is missing from the rendered image."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The rendered figure does not show the required title, and the script also violates explicit design requirements: it defines `side`/`corner` instead of the requested `branch`/`turn`, and saves with `fig.savefig(\"figure.png\")` without specifying `dpi=120`."
+        }
+      ]
+    },
+    {
+      "run_id": "047",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The trajectory ends with `LimitsExceeded`, meaning the agent exhausted its turns without submitting. It also never produced a valid required figure: it repeatedly used a one-line dataset containing only France, did not include all five countries or the three stacked sources, and did not verify that `figure.png` was created at the required workspace path."
+        }
+      ]
+    },
+    {
+      "run_id": "050",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plot is a simple vertical flow diagram, not a true Sankey diagram with proportional flow ribbons/path lengths. It also does not show the final 10% flow value (the displayed transitions end at 20%), and the highlighted final label is “Hurray!” rather than “Success!” if that requirement is taken literally."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The rendered figure does not faithfully follow the requested design:\n\n1. **It is not a Sankey diagram.** A Sankey's defining feature is that the *width* of each flow encodes its magnitude. Here every connector between phases is drawn as a thin, essentially uniform faint line (the `flow_values * 0.0008` widths are far too small to vary visibly), so the 100% vs 20% differences are not represented by the path thickness/length. The result is a plain flowchart of boxes, not a Sankey.\n\n2. **The final flow value (10%) is missing.** The code loops `range(len(phases)-1)` (5 edges) over `flow_values = [100, 20, 20, 20, 20, 10]`, so the last value `10` is never plotted. The Phase 5 → Hurray! link therefore shows **20%** instead of the specified **10%**, breaking the \"decreasing magnitude\" requirement at the last step.\n\n3. **The \"Success!\" highlight is absent.** The task explicitly states the"
+        }
+      ]
+    },
+    {
+      "run_id": "052",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The blue and orange tanh curves match the requested equations and limits, but the plot differs in at least two ways: the requested green vertical sharp-interface line at \\(x=0\\) is not visible as a green line, and the two formula annotations are placed at the same position and overlap/illegible rather than being separate text above the blue and orange curves."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to properly display the text annotations for the curves. In the provided code, both the \"Phase Field\" and \"Composition\" text annotations were placed at the exact same coordinates (`-1.9, 0.62`), causing the text to overlap and become completely unreadable in the final rendered image."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The two curve annotations were both placed at the identical coordinates `(-1.9, 0.62)`, so the strings \"Phase Field: 1/2 * (1 + tanh(gamma * x))\" and \"Composition: 1/2 * (1 + tanh(omega * x))\" are printed on top of one another, producing a garbled, unreadable overlap of characters in the middle‑left of the plot. This makes that portion of the figure impossible to read (the rest—curves, legend, axis labels, title—is fine, but the overlapping text defeats the annotation requirement)."
+        }
+      ]
+    },
+    {
+      "run_id": "053",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The agent did not crash or exhaust its turns normally; it repeatedly failed to include required tool calls, received `FormatError` interruptions, and exited with `RepeatedFormatError`. No script was run and no valid `figure.png` was produced."
+        }
+      ]
+    },
+    {
+      "run_id": "059",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The bar values, colors, and transparency behavior appear to match the request, but the x-axis tick labels do not: they are not rotated 45 degrees and they are cluttered/replaced with “item number …” labels rather than showing the requested numeric x values from 1 to 20."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": ", the figure fails to follow the requested chart design. \n\n**Reason:** The x-axis tick labels are incorrectly set to \"item number X\" (e.g., \"item number 1\", \"item number 2\") with a large font size, which causes them to heavily overlap and become completely unreadable. The prompt only requested using x values from 1 to 20 and rotating the tick labels by 45 degrees, not renaming the ticks. The x-axis should simply display the numbers 1 through 20."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The body of the chart (bars, titles, y‑axis, the zero reference line) is legible, but the x‑axis tick labels are completely unreadable. The final script replaced the numeric ticks with long text labels (\"item number 1\" … \"item number 20\") at a large font size and omitted the required 45° rotation, so all twenty labels collide into a single garbled string (\"itemnumber1itemnumber2itemnumber3…\") along the bottom of both panels. Because the x‑axis cannot be parsed, the rendered figure is difficult/impossible to read."
+        }
+      ]
+    },
+    {
+      "run_id": "060",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The rendered figure does not faithfully match the request in two visible ways:\n\n1. **Cause labels overlap and are illegible.** Within every category the individual causes are plotted at the same vertical position (the script places all of a category's cause texts at `y_end * 0.5`), so they collide into garbled strings — e.g. under *Product Issues* \"Poor Quality / Limited Range / Obsolete Features\" render as one overlapping blob (\"PobLomtalitRyFeatues\"), and the same happens for *Marketing and Sales Strategy*, *Customer Service*, *Market Conditions*, *Internal Processes*, and *Pricing Strategy* (\"High Prices\" vs \"Inflexible Payment Options\"). This violates the explicit requirement for a **clear and organized layout** with the causes placed at specific locations.\n\n2. **Save parameters deviate.** The final script (`plot.py`) called `fig.savefig(\"figure.png\")` without `dpi=120`, so the file is not saved at the required 120 dpi (the resulting image is ~1200×700 px, i.e. default 100 dpi, rather than 14"
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The rendered figure violates several requirements:\n\n1. **Resolution (120 dpi):** The final script saved with `fig.savefig(\"figure.png\")`, which uses matplotlib's default 100 dpi, not the required 120 dpi. The output image is 1280×720 px, not the 1440×840 px that a 12×7‑inch figure at 120 dpi would produce.\n\n2. **Clear and organized layout:** The cause labels on every branch overlap each other (e.g., \"Poor Quality\" / \"Limited Range\" / \"Obsolete Features\" are stacked on top of one another, likewise \"Ineffective Advertising\" / \"Poor Online Presence\" / \"Inadequate Sales Training\", etc.). The causes are placed at a single y‑level rather than distributed along each branch, so the text collides and the diagram is unreadable — contrary to the \"clear and organized layout\" requirement.\n\n(The title text and the removal of x/y ticks are correct, and the six categories plus the \"Problem\" head are present, but the dpi and layout failures mean the figure does not fully follow the requested design.)"
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The category names, the spine, the head box, and the title render cleanly, but the **cause labels are illegible**. In the plotting code every cause under a category is placed at the same vertical position (`y_end * 0.5`) while only its x‑coordinate changes, so all causes for a branch pile on top of one another. The result is garbled, overlapping text such as \"PobDoOqbOuleRtaFliQeRuatgureses\" (Product Issues), \"IneffeCpPoOoRnlaetSdlinetBtSagvairceninzing\" (Marketing and Sales Strategy), and \"SlavcRoePnSlPtehSreSiaGlniteSstSupport\" (Customer Service), with the same collision on the lower branches. Because the individual causes cannot be distinguished, the figure is difficult/impossible to read as intended."
+        }
+      ]
+    },
+    {
+      "run_id": "065",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The agent hit its turn/limit (`LimitsExceeded`) after repeatedly running the same failing script (`NameError: pd is not defined`) and never fixed it or produced a valid `figure.png`."
+        }
+      ]
+    },
+    {
+      "run_id": "068",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "— it did not crash, exhaust turns, or give up; it submitted. However, the final figure is not valid: the x-axis is set to −200..200 instead of −180..180, and the line is solid rather than dotted."
+        }
+      ]
+    },
+    {
+      "run_id": "069",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data omits the Americas rows whose `Regions` value is `\"NA\"` (USA and Canada). The code read the CSV with default NA handling and then called `.dropna()`, so `\"NA\"` was treated as missing and removed, contrary to the requirement to treat it as a string."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure appears to omit the “NA” region (Americas/NA, including USA and Canada): there is no visible NA wedge/label in the Americas ring, indicating that “NA” was treated as missing and dropped rather than as a string, violating the requested data handling and chart structure."
+        }
+      ]
+    },
+    {
+      "run_id": "070",
+      "errors": [
+        {
+          "family": "hard_to_read",
+          "evidence": "The figure is hard to read for two reasons. First, the color‑cycling logic (`\"C0\" if i < 2 else f\"C{i}\"`) assigns the **same red color to two different series** — `cos(y) + y` and `cos(y) + y/3` — so the legend shows two identical red swatches and the two red lines on the plot cannot be distinguished by color (and blue/`C1` is never used at all). Second, the legend is placed in the **center of the axes**, where several lines converge, so it overlaps and hides part of the data. Together, the duplicate color and the legend occlusion make the plot difficult to interpret faithfully."
+        }
+      ]
+    },
+    {
+      "run_id": "079",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The request explicitly asked for a **tricontour** plot (`ax.tricontourf`, which triangulates unstructured/scattered points). The script instead called `ax.contourf(...)` on a regular `meshgrid` array, producing a standard structured‑grid contour, not a tricontour. So the rendered plot type does not match the requested chart type (the title claims \"Tricontour\" but the underlying call is `contourf`).\n\nThe other requirements were met: radii span 0.1→1.2 over a full circle (0–2π), the CMRmap colormap is applied, and the viewing angle is adjusted via `view_init`. The only deviation is the contour function used (regular `contourf` instead of `tricontourf`)."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure satisfies most of the design (CMRmap colormap is applied, the domain is a full circle with radii running from a small minimum up to 1.2 — visible as the smooth circular outer edge with a central hole — and the viewing angle is tilted via `view_init`). However, it fails the **chart‑type** requirement: the request asks for a filled 3D **tricontour** plot (a triangulated contour built from unstructured/scattered points), but the rendered image is a regular structured‑grid filled contour (`contourf` on a `meshgrid`). This is evident from the perfectly smooth circular boundary and the smooth, non‑faceted band edges — a true `tricontourf` would show irregular triangular facets and a jagged outer perimeter. Hence the figure does not follow the \"tricontour\" part of the requested design."
+        }
+      ]
+    },
+    {
+      "run_id": "080",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The bars, order, axis labels, title, and y-axis starting at 0 match the request, but the plotted chart does not show each bar’s checkout count as a plain integer above/on the bar, which was required."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The chart does not print each bar’s checkout count above or on the bar, which was required. The order, axis labels, title, and y-axis starting at 0 appear correct, but the numeric bar labels are missing."
+        }
+      ]
+    },
+    {
+      "run_id": "082",
+      "errors": []
+    },
+    {
+      "run_id": "086",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The data, colors, layout, and titles match, but the second chart’s edge transparency is not rendered as requested: bars with large absolute y values (e.g., x=14) should have edge alpha near 0 and thus very faint/invisible edges, yet they still show black edges. The plotted edge alphas therefore do not reflect the distinct complementary `1 - face_alpha` values."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The second chart does not satisfy the requested face/edge alpha relationship: bars with small absolute `y` values should have nearly opaque edges (edge alpha close to 1) while their faces are faint, but in the figure their edges are also faint. This means the edge alpha values are not distinct inverse alphas summing to 1 with the face alphas."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The rendered figure is difficult to read, specifically the second chart (\"Adjusted transparencies for each bar and each edge\"). Because the transparency (alpha) values are normalized based on the absolute y-values, bars with very small y-values (such as x=2, 5, 6, 11, 12, and 13) are assigned extremely low alpha values. This makes them almost completely transparent and nearly invisible against the white background, rendering them difficult to read."
+        }
+      ]
+    },
+    {
+      "run_id": "089",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The agent submitted without producing the required valid figure: it saved `plot.png` instead of `figure.png`, and the plot did not satisfy the requested details (exploded apple slice, stacked bar chart, or connecting black lines)."
+        }
+      ]
+    },
+    {
+      "run_id": "091",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The rendered figure does not match the request in two visible ways:\n\n1. **Top and right spines are not hidden.** The requirement says to hide the top and right spines in *every* subplot, but the final script (`plot.py`) never calls `set_visible(False)` on them. As a result, the `zero`, `axes`, and `data` subplots are drawn as full closed boxes with visible top and right borders.\n\n2. **The 2×2 mosaic layout is broken.** The script contains `axs[\"zero\"].set_position([0.3, 0.55, 0.45, 0.35])`, which drags the `zero` subplot leftward so it overlaps the `center` subplot. Instead of four cleanly separated panels in a 2×2 grid, the top row shows the two plots colliding, with the right half of `center` obscured by `zero`.\n\n(The underlying data series—`3·cos(x)` over 200 points from 0 to 4π—and the titles/suptitle are correct, but the spine visibility and subplot arrangement differ from what was requested.)"
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow the requested chart design in several ways:\n\n1.  **Layout and Overlap:** The 'center' and 'zero' subplots in the top row are overlapping. The right side of the 'center' plot is obscured by the 'zero' plot's y-axis, violating the clean 2x2 mosaic arrangement.\n2.  **Incorrect Spine Positions:**\n    *   **'center' subplot:** The left spine is positioned at x=0 (the left edge of the data), whereas the request specified it should be at the **center** of the axes.\n    *   **'axes' subplot:** The left spine is positioned at x=0 (the left edge), whereas the request specified it should be at **0.3 on the axes** (approx. 30% from the left).\n    *   **'data' subplot:** The bottom spine is positioned at y=-1, whereas the request specified it should be at **2 on the data** (which would be near the top of the y-axis range)."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The rendered figure is difficult to read because the axis labels in the 'center' subplot overlap heavily with each other and with the plotted data. Since the spines are positioned in the middle of the plot area (at data coordinates 0.5), the tick labels for both the x and y axes are drawn directly over the center of the graph, making them cluttered and hard to distinguish."
+        }
+      ]
+    },
+    {
+      "run_id": "096",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted curve uses `x = cos(2*t)`, but the request specifies the curve as `cos(t)`, `sin(2*t)`, and `cos(4*t)`, so the x-coordinate data differs."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The plotted x-coordinate uses `cos(2*t)` instead of `cos(t)`, so the parametric curve does not match the requested “cosine, sine of 2 times, cosine of 4 times” definition. It also adds an unrequested title and legend."
+        }
+      ]
+    },
+    {
+      "run_id": "103",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The numeric values, topic order, response order, legend, axis labels, reference line, and annotation are correct, but the bar layout is not a clean grouped side-by-side chart: with `width=0.35`, bars from adjacent topic groups overlap, and the x tick labels are not centered under the groups."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The chart is missing an x-axis label, violating the requirement to label both axes. Additionally, the bar width causes adjacent topic groups to overlap and the x tick labels are not centered under each three-bar group, so the grouped side-by-side layout is not fully clean."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The chart is difficult to read because the bar width is too large for the group spacing, causing bars from adjacent topics to overlap, and the x tick labels are not centered under each topic group."
+        }
+      ]
+    },
+    {
+      "run_id": "106",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The rendered plot does not match the requested requirements: it uses the forbidden `jet` colormap instead of `CMRmap`, and it does not include a colorbar. The title, figure size, DPI, radius range, full-circle coverage, viewing angle adjustment, and x-axis label appear to be satisfied, but the colormap and colorbar requirements are violated."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The rendered figure violates two explicit requirements:\n\n1. **Colormap** – The code calls `ax.tricontourf(..., cmap=\"jet\")`, and the image shows the characteristic blue→cyan→green→yellow→orange→red jet palette. The task required the **CMRmap** colormap and explicitly forbade jet/rainbow/hsv.\n2. **Colorbar** – No colorbar is added in the final script (the earlier draft had one, but the submitted `plot.py` omits it), and none appears in the figure. The task required a colorbar.\n\nThe other items (3D filled tricontour, radii up to 1.2 over a full circle, adjusted view angle, exact title \"Filled 3D tricontour\", 8×6 inches, 120 dpi, x‑axis label) are satisfied, but the colormap and colorbar failures mean the design is not fully followed."
+        }
+      ]
+    },
+    {
+      "run_id": "111",
+      "errors": [
+        {
+          "family": "hard_to_read",
+          "evidence": "The x‑axis tick labels are the problem. Because all 30 integer ticks (0–29) are forced onto the bottom edge of the 3D axis, they collide and render as a single overlapping string of digits (\"01234567891011121314151617181920212223242526272829\"), so individual x values cannot be distinguished. The title, z‑axis (0.0–1.0), and y‑axis (y=0…y=3, \"Y Layers (Discrete)\") are legible, but the crowded x‑axis makes the figure difficult to read overall. A fix would be to show only a subset of x‑ticks (e.g., every 5th value) or rotate/offset them."
+        }
+      ]
+    },
+    {
+      "run_id": "112",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The final figure does not match the request in at least two ways:\n\n- The lower panel’s y-axis does **not** start at 0; it appears to begin around 1–2.5.\n- The figure size was requested as **7 by 6 inches**, but the final script used **5 by 4 inches**."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow two specific requirements from the task description:\n\n1.  **Figure Size:** The code generates the figure with `figsize=(5, 4)`, whereas the requirement specifies making the figure **7 by 6 inches**.\n2.  **Lower Panel Y-axis:** The code sets the lower panel's y-axis limit to start at 1 (`ax_bot.set_ylim(1, 12)`), but the requirement states that the lower panel's y-axis **must start at 0**."
+        }
+      ]
+    },
+    {
+      "run_id": "115",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plot is missing the requirement #3 overlay: no circular median markers (marker='o') were plotted on top of the violins. The executed code only called `violinplot(..., showmedians=True)` and never added a `plot(..., marker='o', linestyle='None')` call for each group's median, so the figure shows only the violin's internal median lines — not the four distinct circular markers at (1, 38), (2, 24), (3, 32), (4, 35). All other requirements (violin order/positions/tick labels, extrema bars, title, axis labels) are satisfied."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure satisfies requirements 1, 2, and 4 (four vertical violins in the order Bus/Bike/Car/Train with proper tick labels, `showmedians=True` with min/max extrema bars, and a title plus both axis labels). However, it violates requirement 3: there are no single circular (`marker='o'`) median markers plotted on top of the violins. The only median indication is the horizontal tick line drawn inside each violin by `showmedians`; the extra scatter/plot of one circle per group at (position, median) was never added in the code, so the figure is missing those markers."
+        }
+      ]
+    },
+    {
+      "run_id": "125",
+      "errors": []
+    },
+    {
+      "run_id": "129",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plot does not match the requested visualization: it is a horizontal stacked bar chart rather than concentric doughnut/pie rings. It also appears to omit the 2019 data, and the “other OS” white sections are placed at the right of bars instead of aligned at the top of doughnut rings."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure uses horizontal stacked bars rather than the requested concentric doughnut rings, so it fails the chart type requirement. It also does not align white “other OS” sections at the top of each ring or place the legend in the central blank area of a doughnut chart."
+        }
+      ]
+    },
+    {
+      "run_id": "131",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "**Explanation:**\nThe request explicitly asked to \"Arrange the four event plots in a 2x2 grid of subplots.\" However, the generated figure displays the four plots stacked vertically in a 4x1 grid (due to `plt.subplots(4, 1, ...)` in the script). Additionally, the titles for the bottom three plots overlap with the data of the plots above them."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure violates the layout requirement. The task explicitly asked to \"Arrange the four event plots in a **2x2 grid** of subplots,\" but the final script used `plt.subplots(4, 1, ...)` and the rendered image clearly shows a single column of four vertically stacked panels — not a 2×2 grid.\n\nAdditional problems follow from this:\n\n- **Overlapping panels/titles:** Because `hspace=-0.3` was set, the subplot titles (\"vertical, uniform data\", \"horizontal, gamma data\", \"vertical, gamma data\") collide with the axes of the panels above them, making parts of the text unreadable. A proper 2×2 layout with sensible spacing would avoid this.\n- **Mismatched axes between rows:** The first row's vertical plot (darkgreen) is drawn with horizontal line segments (orientation effectively wrong for a \"vertical\" event plot over 8 rows), and the gamma row's axes look inconsistent, but the primary design failure is the grid structure.\n\nThe other specifications (figure size 9×7, suptitle \"Event plots\", 120 dpi, font size 8, fixed seed, the four colors/"
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The rendered figure is difficult to read because it incorrectly uses a vertical 4x1 layout instead of the requested 2x2 grid. Additionally, the subplots overlap heavily, obscuring titles, axis labels, and data points."
+        }
+      ]
+    },
+    {
+      "run_id": "141",
+      "errors": [
+        {
+          "family": "hard_to_read",
+          "evidence": "The chart's structure (axes, title, legend, bars) is fine, but the data labels are written in **white** on the RdYlGn colormap's light segments. The middle color (Basketball) is a pale cream/yellow, so the white numbers on it (\"15\", \"32\", \"15\", \"11\", \"8\", \"15\") have almost no contrast and are effectively invisible. The light-orange segments are also marginal. Because the task explicitly required labeling each stacked bar with its value, this low-contrast text makes the figure difficult to read. A fix would be to choose the label color based on segment luminance (e.g., black text on light backgrounds, white on dark ones)."
+        }
+      ]
+    },
+    {
+      "run_id": "142",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "It did not crash or exhaust turns, but it submitted an invalid figure: the bars are vertical rather than horizontal, and the Tennis category/legend entry is missing."
+        }
+      ]
+    },
+    {
+      "run_id": "143",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The agent submitted, but the final `figure.png` is not valid for the task: it uses a 1×4 layout instead of a 2×2 grid, and the required logarithmic scales are not actually applied."
+        }
+      ]
+    },
+    {
+      "run_id": "145",
+      "errors": []
+    },
+    {
+      "run_id": "153",
+      "errors": []
+    },
+    {
+      "run_id": "168",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The agent gave up and submitted the task without producing a valid `figure.png`. It repeatedly failed to export the Plotly Sankey diagram because `kaleido` required Chrome, and it did not successfully create the required PNG artifact."
+        }
+      ]
+    },
+    {
+      "run_id": "170",
+      "errors": [
+        {
+          "family": "hard_to_read",
+          "evidence": "The top row (8×70 random data) renders cleanly: the navy horizontal and darkgreen vertical event plots show discrete, well-separated tick marks with legible titles, axis labels, and tick values.\n\nThe bottom row (80×70 gamma data), however, is heavily overplotted. With 80 event lines each carrying 70 short segments and a line length of 0.7, the crimson horizontal panel collapses into a solid red smear and the darkorange vertical panel into a dense orange haze. Individual events, positions, and any structure are no longer discernible, and the axis scales (e.g., position up to ~20, events up to ~160) do nothing to separate the points. So while the figure is technically rendered, the lower half is difficult to read."
+        }
+      ]
+    },
+    {
+      "run_id": "171",
+      "errors": []
+    },
+    {
+      "run_id": "180",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The rendered figure does not match the request in two ways:\n\n1. **Wrong plot type.** The request asked for a *tricontour* plot (which should use `tricontourf` directly on the unstructured (x, y, z) points). The script instead interpolated the points onto a regular rectangular grid with `griddata` and then called `ax.contourf` — that is a regular contourf, not a tricontour.\n\n2. **The data does not span a full circle.** The points were generated on a circle centered at the origin (radii 0.2–1.2, so x and y range from −1.2 to +1.2). But the contour grid was built as `mgrid[0:1.5, 0:1.5]`, covering only the first quadrant. As a result the rendered surface is a flat orange *square* patch with a hill in one corner (the off‑circle region was filled in by the `nan_to_num` mean), not the full circular disk that was requested.\n\n(The CMRmap colormap and the adjusted viewing angle were applied correctly, but the chart type and the circular extent"
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure does not fully follow the requested design:\n- It is not a true **tricontour** plot; the code used regular-grid `contourf` instead of `tricontourf`.\n- The plot only shows the first quadrant because the interpolation grid and axis limits are set to `0` to `1.5`, so the data do not visually span a **full circle**.\n- The radii are not strictly constrained to a minimum up to `1.2`; the formula plus random noise can produce values outside that range."
+        }
+      ]
+    },
+    {
+      "run_id": "181",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The agent repeatedly issued the same malformed `echo` command, got syntax errors, never ran a Python script, and ended with `LimitsExceeded` without creating a valid `figure.png`."
+        }
+      ]
+    },
+    {
+      "run_id": "191",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The agent ended due to repeated format errors after its final script crashed, and it never produced a valid sunburst chart. The only saved figure was an earlier squarify treemap-like image, not the requested hollow-centered hierarchical sunburst."
+        }
+      ]
+    },
+    {
+      "run_id": "199",
+      "errors": []
+    },
+    {
+      "run_id": "200",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The final plot does not meet the requested visualization: Group 2’s beeswarm points are rendered in white (effectively invisible) instead of orange, so Group 2’s point distribution is not shown; the y-axis starts around 20/25 rather than at 0; and the legend’s Group 2 marker is not visible."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure does not satisfy all requirements:\n\n- The y-axis does not start at 0; it begins around 20/25.\n- The Group 2 beeswarm points are not orange/visible; the Group 2 distribution is missing, while only the boxplot is shown.\n- The legend’s Group 2 entry lacks a clear orange marker corresponding to the required beeswarm color."
+        }
+      ]
+    },
+    {
+      "run_id": "202",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The agent did not crash or exhaust its turns, but it submitted a figure that is not valid for the task: the final plot lacks the required horizontal grid lines and the y-axis label “Measured values.”"
+        }
+      ]
+    },
+    {
+      "run_id": "204",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted means for the last two conditions are swapped. The table specifies Cat‑C = 58.2 and Cat‑D = 49.7, but the figure shows Cat‑C at ≈49.7 and Cat‑D at ≈58.2 (this matches the `mean_yields = [42.1, 55.4, 61.8, 49.7, 58.2]` list that was actually executed). The error bars are still drawn from the correctly‑ordered SEM list, so Cat‑C ends up with mean 49.7 ± 2.8 and Cat‑D with mean 58.2 ± 4.2 — i.e. each of those two points pairs the wrong mean with the right SEM. All other requirements (x positions/labels, markers, capsize > 0, y‑axis starting at 0, title and axis labels) are satisfied, but the data values for Cat‑C and Cat‑D do not match what was requested."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure swaps the plotted mean yields for Cat-C and Cat-D: Cat-C appears around 49.7% and Cat-D around 58.2%, while the requested values are Cat-C = 58.2% and Cat-D = 49.7%. Other requirements appear satisfied."
+        }
+      ]
+    },
+    {
+      "run_id": "205",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The agent ultimately hit repeated format errors and exited without completing the task. Although an earlier run left a `figure.png`, the rendered image is not a valid Sankey diagram as requested; it is a bar/arrow-style flow chart with overlapping labels and does not properly represent Sankey nodes/links."
+        }
+      ]
+    },
+    {
+      "run_id": "206",
+      "errors": []
+    },
+    {
+      "run_id": "208",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The agent’s final script run failed with a `ValueError` before saving the chart, and then it terminated due to repeated format/output-limit errors. There is no evidence it successfully produced `figure.png`."
+        }
+      ]
+    },
+    {
+      "run_id": "214",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted series use the correct time and amplitude columns, but the final figure does not satisfy two explicit requirements: the lines are not marked with circular markers (`marker='o'`), and the y-axis ticks are still visible instead of being removed entirely."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure does not mark every point with circular markers (`marker='o'`), and the y-axis ticks are still visible (0–4), so the requirement to remove y ticks entirely is also not met."
+        }
+      ]
+    },
+    {
+      "run_id": "216",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data differs: the **Agree** values for **AI Coding Tools** and **Open Floor Plans** are swapped. The chart shows AI Coding Tools Agree ≈ 28 and Open Floor Plans Agree ≈ 45, but the requested values were AI Coding Tools Agree 45 and Open Floor Plans Agree 28."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to accurately represent the requested data values. Specifically, the \"Agree\" values for \"AI Coding Tools\" and \"Open Floor Plans\" are swapped: the chart shows 28% for AI Coding Tools (instead of 45%) and 45% for Open Floor Plans (instead of 28%)."
+        }
+      ]
+    }
+  ]
+}

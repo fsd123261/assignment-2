@@ -1,0 +1,583 @@
+{
+  "predictions": [
+    {
+      "run_id": "001",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "No decodable figure.png was produced."
+        }
+      ]
+    },
+    {
+      "run_id": "004",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The first three subplots use `x = np.arange(0.02, 25.0, 0.02)` in the trajectory. `np.arange` excludes the stop value, so the plotted x-grid ends at 24.98 rather than the requested inclusive range 0.02 to 25.0. Thus the requested endpoint `x = 25.0` (and its corresponding y values) is missing from subplots 1–3."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure does not fully follow the requested chart design:\n\n- The third subplot’s x-axis is a base-10 logarithmic scale, not the requested base-3 logarithmic scale.\n- The fourth subplot’s x-axis is linear, but both axes in that subplot should be logarithmic.\n- The fourth subplot’s y-axis does not visibly honor the requested lower limit of 0.15; its axis starts much higher."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "Two of the four panels suffer from severe over‑plotting that makes them hard to interpret. In the top‑right cosine plot, the log‑x axis compresses the increasingly rapid oscillations, so the right ~40% of the curve collapses into a solid blue block where individual cycles cannot be distinguished. In the bottom‑right \"Cubed Data\" panel, the y‑values span about 28 orders of magnitude and the error bars (yerr = 7 + 0.8·y) are enormous, so the 100 markers and their bars overlap into an opaque diagonal smear rather than readable points. The top‑left and bottom‑left panels are clear, but because half the grid is effectively unreadable, the rendered figure as a whole is difficult to read."
+        }
+      ]
+    },
+    {
+      "run_id": "010",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "No decodable figure.png was produced."
+        }
+      ]
+    },
+    {
+      "run_id": "013",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The final script used `plt.colormaps[\"rainbow\"]` for the polygon face colors, which directly violates the explicit requirement to use the reversed plasma colormap and to *not* use jet, rainbow, or hsv. The rendered figure clearly shows the rainbow spectrum (purple→blue→cyan→green→yellow→orange→red) instead of plasma's purple→pink→orange→yellow. Additionally, the x-axis limits were set to (-5, 25) rather than the required 0..20, which is visible on the plot's x-axis ticks. Both of these are clear deviations from the requested chart design."
+        }
+      ]
+    },
+    {
+      "run_id": "016",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data include versions below the requested 0.5% cutoff. The final `plot.py` uses the full `df` for both rings (`order = df.groupby(...)` and `ax.pie(df[\"Data\"].values, ...)`), so the figure labels include unrequested low-share versions such as `Chrome 69.0` (0.43), `Chrome 67.0` (0.28), `Chrome 65.0` (0.25), `Chrome 68.0` (0.2), `IE 9.0` (0.44), `IE 8.0` (0.28), `Firefox 60.0` (0.4), `Firefox 67.0` (0.27), `Safari 10.1` (0.3), `UC Browser 7.0` (0.36), and `Yandex Browser 19.4` (0.29). These should have been dropped."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails several requested requirements: it still includes and labels versions with shares below 0.5% (e.g., Chrome 69.0, IE 9.0, Firefox 60.0, Safari 10.1, UC Browser 7.0, Yandex Browser 19.4), it does not show a legend naming the browsers, and some inner-ring browser names are not written directly on their segments."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The outer‑ring leader lines are the main problem: because the many tiny version slices (e.g. Chrome 68.0, Chrome 65.0, Opera, UC, Yandex, the small Safari/Firefox/IE versions) are all adjacent near the 12 o'clock position, their mid‑angle points collapse into essentially one spot, so the lines form a tangled starburst that all appear to emanate from a single point. This makes it very hard to trace which label belongs to which wedge. Compounding this, the filtering step (drop versions < 0.5%) was not applied in the final script, so those slivers remain and add clutter, and the inner‑ring names for the smaller browsers (Safari, Firefox, Other) are cramped and partly bleed into the hollow center. The text itself is legible, but the label‑to‑segment mapping is difficult to read."
+        }
+      ]
+    },
+    {
+      "run_id": "022",
+      "errors": []
+    },
+    {
+      "run_id": "025",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The requested sunburst must encode the three-level hierarchy **Major Area → Regions → Country** (concentric rings, with inner rings aggregating the Overall score by Major Area and by Regions). The plotted figure contains only a **single flat ring of Country segments** (one wedge per country, sized by its raw Overall score). The inner 'Major Area' and 'Regions' hierarchy rings are absent, so the requested grouped/aggregated data levels are missing. (Observed in the trajectory's `ax.pie(data['Overall score'], labels=data['Country'], ...)` call and the resulting one-ring donut in the figure.)"
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The rendered figure does not meet several requested design requirements:\n\n- It is essentially a single-ring donut/pie chart by country, not a hierarchical sunburst structured by `Major Area` → `Regions` → `Country`.\n- The required region color legend is not properly shown; the visible legend is broken/empty, and the wedges are mostly gray rather than colored by region.\n- The requested region colors (Europe dark green, Asia yellow, Americas blue, Oceania purple, Africa green) are not applied to the chart sections.\n- The saved image was created with `figsize=(10, 10)` and `dpi=300`, so it is not the required 1000×1000 pixels.\n- The code also did not correctly preserve `NA` in `Regions` as a string; it relied on replacing `'NA'` after pandas had already converted it to missing values."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The figure is difficult/impossible to read because it contains ~105 tiny wedges with overlapping country labels and percentage annotations, especially around the top and bottom, and the required region color coding/legend is not effectively visible."
+        }
+      ]
+    },
+    {
+      "run_id": "031",
+      "errors": []
+    },
+    {
+      "run_id": "038",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The x-axis tick labels are not rotated 30 degrees, and the non-smoker half is rendered black instead of grey, making it effectively invisible on the dark background."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The non‑smoker half of every violin is filled with **black on a black background** (`colors[\"right\"] = \"black\"`, and its edge is also black), so the entire non‑smoker distribution is invisible. The same problem affects the legend: the \"Non‑smoker\" swatch is a black patch on the dark background, so it cannot be seen either. As a result, only the green smoker side and the white quartile lines are readable, while the requested grey non‑smoker violins (the other half of the comparison) cannot be read at all. The figure therefore fails the \"clearly distinguish smokers vs non‑smokers\" goal and is difficult/impossible to interpret."
+        }
+      ]
+    },
+    {
+      "run_id": "046",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The rendered figure does not show the required exact title, and the saved figure also does not satisfy the 120 dpi requirement."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The figure is very dense, with many tiny numbered patches and thin links, making the labels and connections hard to distinguish; the title is also not visible."
+        }
+      ]
+    },
+    {
+      "run_id": "047",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data are not the requested data. The trajectory only wrote France’s values to `data.txt`, and the figure shows a single bar with one legend entry, `(Percentage, renewables)`, and an x tick label `47.9`. Requested countries Germany, Brazil, India, and Canada are missing, and the requested Nuclear and Fossil stacked series are also absent."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure shows only one bar with a numeric x tick label (“41.9”) instead of five country bars labeled France, Germany, Brazil, India, and Canada. It also has only one stacked segment/legend entry rather than three stacked segments and a legend for Nuclear, Fossil, and Renewables."
+        }
+      ]
+    },
+    {
+      "run_id": "050",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted flow values are 100%, 20%, 20%, 20%, and 20%, but the requested sequence includes a final 10% value. In the figure, the transition from Phase 5 to Hurray! is labeled 20%, not 10%, so the requested 10% flow data is missing/incorrect."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure is a simple vertical flowchart, not a Sankey diagram: the connecting flows are thin lines rather than width-encoded Sankey ribbons. It also does not show the requested decreasing final magnitude (the last transition is labeled 20%, not 10%), and it lacks a literal “Success!” label if that requirement is taken strictly."
+        }
+      ]
+    },
+    {
+      "run_id": "052",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The rendered figure deviates from the requested design in several ways:\n\n1. **Sharp interface vertical line is missing/wrong color.** The spec calls for a *green* vertical line at x=0. In the final script the vertical line was drawn with `color=\"white\"`, so no green vertical line is visible at x=0 in the figure.\n\n2. **Green horizontal line at y=1 (x>0) is not visible.** Only the bottom green segment (y=0, x<0) shows; the top segment is absent/obscured, so the step interface isn't fully rendered.\n\n3. **The two curve text annotations overlap into an unreadable mess.** Both \"Phase Field: 1/2 * (1 + tanh(gamma * x))\" and \"Composition: 1/2 * (1 + tanh(omega * x))\" were placed at the *same* coordinates (-1.9, 0.62), so they print on top of each other instead of one above the blue curve and one above the orange curve.\n\nThe curves, axis labels/limits, title, parameter text (γ, Ω), arrow to"
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The two equation annotations are placed at the same location and overlap, making that text unreadable."
+        }
+      ]
+    },
+    {
+      "run_id": "053",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "No decodable figure.png was produced."
+        }
+      ]
+    },
+    {
+      "run_id": "059",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure violates the explicit requirement to **rotate the x tick labels by 45 degrees** — in both panels the tick labels are rendered horizontally (0°), producing the overlapping run‑on text along the bottom. Additionally, the tick labels were changed to \"item number N\" strings instead of the requested numeric x values 1–20, which is an unintended deviation from the design. All other elements (1×2 layout, blue/orange coloring by sign, uniform vs. per‑bar face/edge alpha with face+edge = 1, exact titles, x‑axis labels, hidden top/right spines, dashed y=0 line) are present, but the rotation requirement is not met."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The bar panels and titles are fine, but the x‑axis tick labels are completely illegible. The script assigned long, verbose labels (\"item number 1\", \"item number 2\", … \"item number 20\") at fontsize 16 with a 45° rotation on each 6‑inch‑wide subplot. With 20 such labels crammed together, they overlap into a single garbled blob of mashed‑up text (\"itemitemitem…\") along the bottom of both panels, so the tick values cannot be read. This makes the rendered figure difficult/impossible to interpret correctly."
+        }
+      ]
+    },
+    {
+      "run_id": "060",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow the requested design for two main reasons:\n1. **Overlapping Text:** The specific causes for each category (e.g., \"Poor Quality,\" \"Limited Range,\" \"Obsolete Features\") are printed directly on top of each other. This happens because the y-coordinate for the cause labels is fixed at `y_end * 0.5` for all items in a category, rather than being distributed along the branch.\n2. **Missing DPI Requirement:** The task explicitly requested saving the figure at 120 dpi, but the final script (`plot.py`) uses `fig.savefig(\"figure.png\")` without specifying the `dpi=120` parameter."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The title, the six category labels, and the \"Problem\" box are legible, but the sub‑cause text is impossible to read. In the plotting code every cause of a category was placed at the same vertical position (`y_end * 0.5`) while only shifting horizontally, so the 2–3 cause strings of each branch overprint one another. The result is garbled, overlapping text such as \"PoObUoLliteFsQaRueNtGeFsUeAaTlUeRrEs\" (Product Issues), \"IncEcreaCstihdoNnDg PmrePeftfeErreencnedsDowturn\" (Market Conditions), and \"Ineffe…Online…Sales Training\" (Marketing). Since the individual causes are a required element of the diagram and are rendered as unreadable superimposed strings, the figure as a whole is difficult/impossible to read."
+        }
+      ]
+    },
+    {
+      "run_id": "065",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "No decodable figure.png was produced."
+        }
+      ]
+    },
+    {
+      "run_id": "068",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted y-values are not the requested y=x line: the script plots y = longitude × π/360 (radians), so at Longitude = 180 the line is at Latitude ≈ 1.57 instead of y = x / the requested Mercator-scaled latitude. This is visible in the figure’s y-axis range of about -1.57 to 1.57."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The line is solid rather than dotted, and the x-axis extends to about -200 to 200 instead of the required -180 to 180."
+        }
+      ]
+    },
+    {
+      "run_id": "069",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "Concrete mismatch: the plotted data omits the `Regions == \"NA\"` rows under Americas — specifically `Americas,NA,USA,77.5` and `Americas,NA,CAN,77.2`. The final code used `pd.read_csv(...).dropna()` without `keep_default_na=False`, so pandas treated `\"NA\"` as missing and dropped those rows, contrary to the requirement to treat `\"NA\"` in `Regions` as a string. In the figure, the Americas blue segment lacks the corresponding `NA` region wedges/outer country segments for USA and CAN, and the Americas/total aggregation is therefore wrong."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure violates the explicit instruction to treat `'NA'` in the `Regions` column as a string. The final script loaded the CSV with `pd.read_csv(...)` (default behavior converts the literal `\"NA\"` to `NaN`) and then called `.dropna()`, which silently deleted the two rows whose region is `NA` (Americas → NA → USA and CAN). As a result the Americas branch of the sunburst is missing its North‑America segment entirely (no `NA` wedge in the middle ring, and USA/Canada absent from the outer ring), so the chart no longer faithfully encodes the data.\n\nEverything else is satisfied: hollow center, three‑level hierarchy (Major Area → Regions → Country), correct title/subtitle, 10×10 in @ 100 dpi (1000×1000 px), and a five‑area legend with the requested colors (Europe dark‑green, Asia yellow, Americas blue, Oceania purple, Africa green). The only failure is the mishandling of the `\"NA\"` region value."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The figure is difficult to read because the outer country ring contains many very thin segments with no visible labels, and some middle-ring region labels are small/rotated, making the detailed hierarchy hard to interpret."
+        }
+      ]
+    },
+    {
+      "run_id": "070",
+      "errors": [
+        {
+          "family": "hard_to_read",
+          "evidence": "The figure is difficult to read because the six noisy lines overlap heavily, especially near the center, and the legend is placed over the plot area, obscuring some data and making it hard to trace individual lines."
+        }
+      ]
+    },
+    {
+      "run_id": "079",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The rendered figure is a flat filled contour projected onto the bottom of a 3D axes (using `contourf`), not a filled 3D tricontour/tricontourf plot. The radius span, CMRmap colormap, and viewing angle requirements appear satisfied, but the requested chart type is not followed."
+        }
+      ]
+    },
+    {
+      "run_id": "080",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The chart meets the ordering, labels, title, and y-axis requirements, but it does not print each bar’s checkout count above or on the bars."
+        }
+      ]
+    },
+    {
+      "run_id": "082",
+      "errors": []
+    },
+    {
+      "run_id": "086",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "In the second panel, the edge alpha values are not the requested normalized values. The expected edge alpha is `1 - face_alpha`, where `face_alpha = abs(y) / max(abs(y))`. For example, at `x=14`, `abs(y)` is the maximum, so `face_alpha = 1` and the edge alpha should be `0` (invisible edge), but the rendered edge appears opaque/black. Conversely, at `x=2`, `face_alpha ≈ 0.072`, so the edge alpha should be ≈ `0.928` (a fairly visible dark edge), but it is nearly invisible. This is a wrong normalisation/value encoded by edge transparency."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The right-hand chart does not correctly show the required separate edge transparencies. Although the code computes `face_alpha + edge_alpha = 1`, setting the bar artist’s alpha affects both the face and the edge, so the edges do not vary inversely as requested: tall bars still have visible dark edges, while bars with low face alpha also have faint edges instead of stronger ones."
+        }
+      ]
+    },
+    {
+      "run_id": "089",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "No decodable figure.png was produced."
+        }
+      ]
+    },
+    {
+      "run_id": "091",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure violates the requirement to hide the top and right spines: several subplots, especially `zero`, `axes`, and `data`, still show visible top/right borders. Also, the `zero` subplot appears shifted/overlapping, so the four subplots are not cleanly arranged in a proper 2x2 mosaic."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The rendered figure is difficult to read. The top row is badly overlapped: the manual `set_position` call on the \"zero\" axes shoved it on top of the \"center\" axes, so the two plots share the same pixel space, their tick labels collide (e.g. the \"center\" x‑labels `0.0 / 2.5 / 5.0` sit right against the \"zero\" y‑labels `3/2/1/0/‑1/‑2/‑3`), and the cosine curves of the two subplots cross over each other. On top of that, because the left/bottom spines were moved to the center/zero positions, the axis tick labels now lie in the middle of each plot, overlapping the curve itself (visible in all four panels). The result is a cluttered, ambiguous image rather than a clean four‑panel comparison."
+        }
+      ]
+    },
+    {
+      "run_id": "096",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "No decodable figure.png was produced."
+        }
+      ]
+    },
+    {
+      "run_id": "103",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "No decodable figure.png was produced."
+        }
+      ]
+    },
+    {
+      "run_id": "106",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure uses the prohibited `jet` colormap instead of `CMRmap`, and it does not include a colorbar."
+        }
+      ]
+    },
+    {
+      "run_id": "111",
+      "errors": [
+        {
+          "family": "hard_to_read",
+          "evidence": "The x‑axis tick labels are the problem. Because all 30 integer values (0–29) are drawn at their default horizontal orientation with no rotation, no thinning, and no adequate spacing, they collide into a single overlapping jumble (e.g. \"…8910111213…\" with the digits stacked on top of one another), making them effectively illegible. This is reinforced by the runtime warning (\"Tight layout not applied… margins cannot be made large enough to accommodate all Axes decorations\"). The title, z‑axis, and y‑axis labels are fine, but the unreadable x‑axis prevents the viewer from associating bars with their x positions, so the rendered figure is difficult to read. A fix would be to rotate the x‑tick labels (e.g. `ax.set_xticklabels(..., rotation=90)`), thin them out (e.g. show every 5th tick), or widen the figure."
+        }
+      ]
+    },
+    {
+      "run_id": "112",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The lower panel’s y-axis does not start at 0 (its visible limit/ticks begin above 0), and the final code used a 5×4 inch figure instead of the required 7×6 inches."
+        }
+      ]
+    },
+    {
+      "run_id": "115",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The requested circular median markers are missing. The figure shows only the violinplot median bars, not the required single `marker='o'` points at:\n- Bus: (1, 38)\n- Bike: (2, 24)\n- Car: (3, 32)\n- Train: (4, 35)\n\nThe trajectory also confirms no median marker layer was plotted."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure satisfies the violin positions/labels, the `showmedians=True` medians with default min/max caps, and the title/axis labels, but it does not satisfy requirement 3: there are no single circular (`marker='o'`) median markers plotted on top of the violins. The code only called `violinplot` and never added a scatter/plot of the medians, so each group is missing its required circular marker."
+        }
+      ]
+    },
+    {
+      "run_id": "125",
+      "errors": []
+    },
+    {
+      "run_id": "129",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The requested data include the year 2019, but the plotted figure only shows 2015–2018. The 2019 market-share series (WinXP 1.81, Win7 33.23, Win8.1 6.09, Win10 56.18) is absent. This is visible in the figure, which has only four data rows labeled 2015, 2016, 2017, and 2018, and in the code where `years = [c for c in df.columns if c != \"2019\"]` explicitly excludes 2019."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure does not follow the requested chart design: it is a horizontal stacked bar chart rather than concentric doughnut/pie rings, it omits 2019, the legend is outside the doughnut centre, the white “other OS” sections are not aligned at the top of rings, and not every segment is annotated."
+        }
+      ]
+    },
+    {
+      "run_id": "131",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "Wrong panel assignment/order: the request requires the four event plots arranged in a **2x2 grid of subplots**, but the final `plot.py` uses `plt.subplots(4, 1, figsize=(9, 7))`, and the figure shows four stacked panels instead of a 2x2 layout."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The requested layout is a **2x2 grid** of subplots, but the rendered figure arranges the four event plots in a single vertical column (a 4×1 layout), as produced by `plt.subplots(4, 1, ...)` in the final script. The other specifications (suptitle \"Event plots\", colors navy/darkgreen/crimson/darkorange, line offsets 1/2, line lengths 0.5/0.7, font size 8, fixed seed, 9×7 inches, 120 dpi) are met, but the subplot arrangement does not match the 2x2 requirement, and the negative `hspace`/`wspace` also causes the subplot titles to overlap."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The figure suffers from severe overlapping text. Because the four subplots were stacked in a single column with negative spacing (`hspace=-0.3`), each subplot title collides with the plot immediately above/below it (e.g., \"vertical, uniform data\" sits on top of the green event lines, \"horizontal, gamma data\" overlaps the green and crimson plots, and \"vertical, gamma data\" overlaps the crimson plot). Additionally, the y‑axis tick labels on the left overlap each other (e.g., \"120\" printed over \"100\", \"20\" over \"10\"). These collisions render the labels and titles difficult or impossible to read cleanly."
+        }
+      ]
+    },
+    {
+      "run_id": "141",
+      "errors": [
+        {
+          "family": "hard_to_read",
+          "evidence": "The chart is mostly readable, but the white numeric labels have poor contrast on the lighter RdYlGn segments (especially pale yellow/light green bars), making some values difficult to read."
+        }
+      ]
+    },
+    {
+      "run_id": "142",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "Concrete data mismatch — **Missing data / wrong selection**: the requested `category_names` contains **five** sports (`Football, Volleyball, Basketball, Formula 1, Tennis`), but the final script (`plot.py`) redefined `category_names = [\"Football\", \"Volleyball\", \"Basketball\", \"Formula 1\"]` (four items) and then sliced the data with `data = np.array(list(results.values()))[:, :len(category_names)]`, which **drops the entire Tennis column**. As a result the Tennis values (USA 28, UK 10, Germany 20, Spain 35, China 43, Italy 30) are absent from the chart, and the legend in the rendered figure lists only four sports (Football, Volleyball, Basketball, Formula 1) instead of the requested five.\n\n(Additionally, the bars are plotted vertically with countries on the x-axis, contrary to the requested horizontal orientation, but the decisive data error is the omitted Tennis series.)"
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The rendered figure violates two explicit requirements:\n\n1. **Orientation is wrong.** The task requires *horizontal* stacked bars (countries on the y‑axis), but the figure shows *vertical* bars with countries on the x‑axis. This happened because the plotting code used `horizontal = False`, so the `ax.bar(...)` branch was taken instead of `ax.barh(...)`.\n\n2. **Only four sports are shown; \"Tennis\" is missing.** The legend lists Football, Volleyball, Basketball, and Formula 1, but not Tennis, and the Tennis data column is absent from the bars. This is because `category_names` was truncated to four entries and `data` was sliced with `[:, :len(category_names)]`, dropping the fifth category. The requirement to \"show a legend naming the five sports\" and to plot all five categories is therefore not met.\n\n(The title, RdYlGn coloring, on‑bar value labels, 9×5 size, and 120 dpi save are all satisfied, but the orientation and the missing Tennis category mean the figure does not faithfully follow the requested design.)"
+        }
+      ]
+    },
+    {
+      "run_id": "143",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data use the wrong scaling: the requested logarithmic axes are not applied. In the figure, the first panel’s y-axis is linear (0.0–1.0) instead of log; the second panel’s x-axis is linear (0, 10, 20) instead of log; the third panel’s x-axis is linear instead of a base-3 log scale and its y-axis is linear instead of log; and the fourth panel has both axes linear instead of log. This changes the encoded positions of the requested data."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The final figure does not follow the requested chart design: it uses a 1×4 row of panels instead of a 2×2 grid, and the required logarithmic scales are missing. The first subplot’s y-axis is linear, the second subplot’s x-axis is linear, the third subplot is not on log axes (nor base-3 log x), and the fourth subplot is also linear rather than log-log."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The second panel is heavily overplotted into a dense blue band, and the fourth panel’s extreme y-scale with large error bars compresses most data near the bottom, making details hard to discern."
+        }
+      ]
+    },
+    {
+      "run_id": "145",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "No decodable figure.png was produced."
+        }
+      ]
+    },
+    {
+      "run_id": "153",
+      "errors": []
+    },
+    {
+      "run_id": "168",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "No decodable figure.png was produced."
+        }
+      ]
+    },
+    {
+      "run_id": "170",
+      "errors": []
+    },
+    {
+      "run_id": "171",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "No decodable figure.png was produced."
+        }
+      ]
+    },
+    {
+      "run_id": "180",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted contour data uses a sampled grid over `x,y = 0..1.5` (first quadrant) rather than data spanning a full circle with radii up to 1.2. In the trajectory, the grid is created with `np.mgrid[0:1.5:100j, 0:1.5:100j]`, and the figure shows only positive-x/positive-y coverage, missing the requested negative-x/negative-y parts of the full circle and including area beyond radius 1.2."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure deviates from the request in two ways:\n\n1. **Wrong plot type.** The task asked for a *filled 3D tricontour* plot (`tricontourf`, which contours directly on an unstructured/Delaunay‑triangulated point set). The script instead interpolated the scattered points onto a regular rectangular grid with `griddata` and then called `ax.contourf(...)`. That is a regular grid contourf, not a tricontour.\n\n2. **\"Full circle\" not represented.** Although the synthetic points were generated with θ spanning 0→2π, the contour grid was built only over `mgrid[0:1.5, 0:1.5]` and the axis limits were forced to `xlim(0,1.5), ylim(0,1.5)`. As a result the rendered surface covers only the first quadrant — a quarter disc — rather than the full circle the request required.\n\n(The CMRmap colormap and the adjusted viewing angle were applied correctly, but the two failures above mean the figure does not faithfully follow the requested design.)"
+        }
+      ]
+    },
+    {
+      "run_id": "181",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "No decodable figure.png was produced."
+        }
+      ]
+    },
+    {
+      "run_id": "191",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure is a rectangular treemap/squarify-style chart, not a sunburst chart, and it does not have a hollow center or concentric hierarchy based on Major Area → Regions → Country."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The rendered image is a flat square treemap, not the requested hierarchical sunburst: there is no hollow center and no concentric rings for Major Area → Regions → Country, so the Regions level cannot be read at all. In addition, Europe and Africa are drawn in nearly identical greens, making the color legend ambiguous, and the country codes are very small. These issues make the figure difficult to interpret."
+        }
+      ]
+    },
+    {
+      "run_id": "199",
+      "errors": []
+    },
+    {
+      "run_id": "200",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure does not fully follow the requested design: the y-axis does not start at 0 (it begins around 25), and the Group 2 beeswarm points are not shown in orange/invisible rather than clearly displayed as orange data points."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The figure is difficult to read because Group 2's beeswarm points were drawn in white (`color=\"white\"`) on a white background, so they are completely invisible—only the Group 2 boxplot outline and its orange median line appear. Consequently, the Group 2 distribution cannot be seen at all, and the legend entry for \"Group 2\" shows no visible marker (white dot on white), making it impossible to distinguish. This defeats the purpose of the beeswarm comparison and renders the chart misleading."
+        }
+      ]
+    },
+    {
+      "run_id": "202",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to include horizontal grid lines in both panels and is missing the required y-axis label (\"Measured values\")."
+        }
+      ]
+    },
+    {
+      "run_id": "204",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted mean yields for Cat-C and Cat-D are swapped: the figure shows Cat-C at ~49.7 and Cat-D at ~58.2, while the requested data are Cat-C = 58.2 and Cat-D = 49.7. This is visible in both the generated code’s `mean_yields` ordering and the plotted marker positions."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure swaps the mean yields for Cat-C and Cat-D: it shows Cat-C near 49.7% and Cat-D near 58.2%, while the requested data specify Cat-C = 58.2% and Cat-D = 49.7%. The other visible requirements appear satisfied."
+        }
+      ]
+    },
+    {
+      "run_id": "205",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow the requested chart design because it is a vertical bar chart with arrows, not a Sankey diagram. Additionally, the final phase label \"Success!\" awkwardly overlaps with \"Hurray!\", and the flow value for the final phase (10%) is not displayed."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "Most of the figure is legible (the title, the \"Phase 1–5\" labels, and the numeric values inside the bars), but the final phase is effectively unreadable: the \"Success!\" annotation is drawn in the same royal‑blue color (`#4169e1`) as the bar behind it, so blue‑on‑blue text nearly vanishes, and the bold \"Hurray!\" label collides with the left edge of that blue rectangle, producing garbled overlapping text (\"HurrayS…!\"). On top of that, the layout is inverted (Phase 1 at the bottom, \"Hurray!\" at the top) with arrows pointing the wrong way relative to the stated sequence, which makes the flow direction confusing. So while the middle rows can be read, the highlighted end of the diagram — the part the task specifically asked to emphasize — is difficult/impossible to read."
+        }
+      ]
+    },
+    {
+      "run_id": "206",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The error-bar data are sampled on the wrong grid: the code used `np.linspace(0, 4*pi+0.1, 1000)`, so the index-based filter selects many additional points (visible as many red error bars, e.g., at indices 160, 180, ...). For the requested array range with the implied 0.1-step grid, the error bars should occur only at indices 0, 40, 60, 100, 120."
+        }
+      ]
+    },
+    {
+      "run_id": "208",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "No decodable figure.png was produced."
+        }
+      ]
+    },
+    {
+      "run_id": "214",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure does not fully follow the requested design: the frequency lines do not have circular markers at every point, and the y-axis still shows tick labels (0–3) instead of removing y-axis ticks entirely."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The rendered figure is difficult to read primarily due to the 3D perspective, which causes the multiple time-series lines and their corresponding light grey fills to heavily overlap and obscure one another. This makes it hard to distinguish individual frequency lines or accurately read their amplitudes. Furthermore, the final script failed to remove the y-axis ticks (which are visible as 0, 1, 2, 3, 4) and omitted the required circular markers (`marker='o'`) on the lines."
+        }
+      ]
+    },
+    {
+      "run_id": "216",
+      "errors": []
+    }
+  ]
+}

@@ -11,6 +11,7 @@ exits with an error naming them; `--resume` then judges only the runs missing
 from an existing output file. A `validate()` return value that violates
 `prediction.py` is a contract error, not a transient failure, and stops the
 runner immediately.
+针对每次运行向验证器询问，并记录其返回的结果。
 """
 
 import argparse
@@ -30,7 +31,7 @@ RETRY_ATTEMPTS = 2
 RETRY_DELAY_SECONDS = 30.0
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True) #自动生成 __init__，frozen=True 表示创建后不可修改（改属性会报错）
 class Run:
     run_id: str
     task_id: str

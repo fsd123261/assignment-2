@@ -10,21 +10,22 @@ from validator.prediction import Error, ErrorFamily
 from validator.runner import Run
 
 
-CONTEXT_FRACTION = 0.5
-MAX_OUTPUT_TOKENS = 250
-OMISSION = "\n[... omitted to fit model context ...]\n"
+CONTEXT_FRACTION = 0.5  # 文本最多占模型上下文的一半
+MAX_OUTPUT_TOKENS = 250  #模型回答最多 250 token
+OMISSION = "\n[... omitted to fit model context ...]\n" # 中间被省略的占位符
 COMPACTION_NOTE = "\nSome evidence may be omitted. Do not treat omissions as agent errors.\n"
 #: Shrink the image's longest side by this factor each time text compaction alone
 #: still overflows. The server's tokenizer does not count image tokens, so we let
 #: its context errors drive downscaling instead of estimating a pixel budget.
-IMAGE_DOWNSCALE_FACTOR = 0.7
+IMAGE_DOWNSCALE_FACTOR = 0.7 # 图片每次缩小到 70%
 #: Stop shrinking once the longest side reaches this floor; below it the figure is
 #: unreadable and further retries cannot help, so we surface the overflow instead.
-MIN_IMAGE_LONG_SIDE = 64
+MIN_IMAGE_LONG_SIDE = 64 # 最长边缩到 64px 就停止（再缩就看不清了）
 
 
 def _excerpt(text: str, tokens: list[int], limit: int) -> str:
-    """Retain the beginning and end, including the run's final actions."""
+    """Retain the beginning and end, including the run's final actions.
+    截断，保留开头和结尾，包括该轮的最后几个动作"""
     if len(tokens) <= limit:
         return text
     head = limit // 2
@@ -45,6 +46,7 @@ def _compact(trajectory: str, inputs: str, fixed_prompt: str) -> tuple[str, str]
     input_tokens = tokenize(inputs)["tokens"]
     # Reserve half the context for the image, chat template, and tokenization
     # boundary differences. Count fixed text and omission markers separately.
+    # 将上下文的一半保留给图片、聊天模板和分词边界差异。分别统计固定文本和省略标记。
     fixed_tokens = tokenize(fixed_prompt + COMPACTION_NOTE + OMISSION * 2)["tokens"]
     budget = int(context * CONTEXT_FRACTION) - len(fixed_tokens) - MAX_OUTPUT_TOKENS
     if budget < 0:
@@ -62,6 +64,8 @@ def _downscale(data: bytes) -> bytes | None:
 
     Returns the smaller PNG, or None when the image cannot be shrunk further
     (already at the floor) or cannot be decoded at all.
+    将 PNG 图像的最长边按 IMAGE_DOWNSCALE_FACTOR 缩小。
+    返回缩小后的 PNG 图像；若图像无法进一步缩小（已达到下限）或完全无法解码，则返回 None。
     """
     try:
         with Image.open(io.BytesIO(data)) as image:
@@ -87,6 +91,7 @@ def _downscale(data: bytes) -> bytes | None:
 
 
 def _context_overflow(error: BadRequestError) -> bool:
+    """在错误消息里找特征短语判断是不是上下文溢出。"""
     message = str(error).lower()
     return any(phrase in message for phrase in (
         "context_length_exceeded",
@@ -102,6 +107,7 @@ def _ask(run: Run, family: ErrorFamily, question: str) -> list[Error]:
     )
     trajectory = str(run.messages)
     image_bytes = run.figure.read_bytes() if run.figure else None
+    #把输入文件全部读成文本、轨迹转成字符串、图表读成字节
 
     def make_prompt(shown_trajectory: str, shown_inputs: str) -> str:
         return f"""{question}
